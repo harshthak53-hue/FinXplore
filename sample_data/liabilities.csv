@@ -1,0 +1,6 @@
+date,loan_type,name,outstanding_amount,monthly_emi
+2026-01-01,Home loan,HDFC Home Loan,1850000,18500
+2026-01-01,Vehicle loan,Two Wheeler Loan,95000,4200
+2026-01-01,Personal Loan,Personal Loan,200000,6500
+2026-01-01,Credit card emi,Credit Card EMI,10000,3500
+2026-01-01,Gold Loan,Gold Loan,,

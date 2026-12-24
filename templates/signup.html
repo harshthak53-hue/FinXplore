@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinXplore | Sign up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-supabase-url="{{ supabase_url }}" data-supabase-key="{{ supabase_key }}">
+  <main class="fx-auth">
+    <div class="fx-logo">
+      <img src="{{ url_for('static', filename='images/logo_finxplore.png') }}" alt="FinXplore logo">
+    </div>
+
+    <section class="fx-card" id="signup-card" aria-labelledby="signup-title">
+      <h1 id="signup-title">Create your FinXplore account</h1>
+
+      <form id="signup-form" class="fx-form" method="post" novalidate>
+        <label for="email">Email</label>
+        <input class="fx-input" type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input class="fx-input" type="password" id="password" autocomplete="new-password" required>
+        <p class="fx-hint">Use 8 or more characters</p>
+
+        <label for="confirm">Confirm password</label>
+        <input class="fx-input" type="password" id="confirm" autocomplete="new-password" required>
+
+        <p class="fx-error fx-error-box" id="error" role="alert"></p>
+
+        <button class="fx-btn" type="submit" id="create-btn">Create account</button>
+      </form>
+
+      <p class="fx-divider">or</p>
+
+      <button class="fx-btn fx-btn-outline" type="button" id="google-btn">Sign up with Google</button>
+
+      <p class="fx-switch">Already have an account? <a class="fx-link" href="{{ url_for('login') }}">Login</a></p>
+    </section>
+
+    <section class="fx-card" id="check-card" aria-labelledby="check-title" hidden>
+      <h1 id="check-title">Check your email</h1>
+      <p class="fx-check-text">We sent a confirmation link to <strong id="sent-to"></strong>. Click it, then log in.</p>
+      <a class="fx-btn fx-btn-link" href="{{ url_for('login') }}">Go to Login</a>
+      <p class="fx-switch">Did not get it? Check spam, or
+        <button class="fx-link fx-link-btn" type="button" id="resend-btn">send again</button></p>
+      <p class="fx-note" id="resend-note" role="status"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="{{ url_for('static', filename='js/signup.js') }}"></script>
+</body>
+</html>

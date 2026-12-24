@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinXplore | Expense Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="fx-home fx-analysis" data-empty="No expense data yet.">
+  <main class="fx-page">
+
+    <header class="fx-header">
+      <section class="fx-card fx-titlebar">
+        <h1 class="fx-title">Expense Analysis</h1>
+      </section>
+      <a class="fx-logo" href="{{ url_for('homepage') }}" aria-label="Back to homepage">
+        <img src="{{ url_for('static', filename='images/logo_finxplore.png') }}" alt="FinXplore logo">
+      </a>
+    </header>
+
+    <div class="fx-card">
+      <p id="status" class="fx-status" role="status">Loading your expenses...</p>
+
+      <div id="charts" class="fx-stack" hidden>
+        <div id="kpis" class="fx-kpis"></div>
+
+        <div class="fx-charts">
+          <section class="fx-panel fx-panel-main">
+            <h2>Expense by category</h2>
+            <p>Estimated monthly spend · total <strong id="total"></strong></p>
+            <div class="fx-chart"><canvas id="category-chart" role="img" aria-label="Monthly expense by category"></canvas></div>
+          </section>
+
+          <section class="fx-panel">
+            <h2>Monthly expense by type</h2>
+            <div class="fx-chart"><canvas id="type-chart" role="img" aria-label="Monthly expense by type"></canvas></div>
+          </section>
+
+          <section class="fx-panel">
+            <h2>Expense distribution</h2>
+            <div class="fx-chart"><canvas id="share-chart" role="img" aria-label="Share of expense by category"></canvas></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/expense.js') }}"></script>
+</body>
+</html>

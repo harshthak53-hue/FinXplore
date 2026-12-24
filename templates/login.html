@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinXplore | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-supabase-url="{{ supabase_url }}" data-supabase-key="{{ supabase_key }}">
+  <main class="fx-auth">
+    <div class="fx-logo">
+      <img src="{{ url_for('static', filename='images/logo_finxplore.png') }}" alt="FinXplore logo">
+    </div>
+
+    <section class="fx-card" aria-labelledby="login-title">
+      <h1 id="login-title">Login to FinXplore</h1>
+
+      <form id="login-form" class="fx-form" method="post">
+        <label for="email">Email</label>
+        <input class="fx-input" type="email" id="email" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input class="fx-input" type="password" id="password" autocomplete="current-password" required>
+
+        <button class="fx-btn" type="submit">Login</button>
+      </form>
+
+      <p class="fx-divider">or</p>
+
+      <button class="fx-btn fx-btn-outline" type="button" id="google-btn">Login with Google</button>
+
+      <p class="fx-error" id="error" role="alert"></p>
+
+      <p class="fx-switch">New to FinXplore? <a class="fx-link" href="{{ url_for('signup') }}">Create an account</a></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

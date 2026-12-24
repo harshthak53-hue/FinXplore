@@ -1,0 +1,13 @@
+date,category,amount,frequency,expense_type,payment_method,description
+2026-01-03,Food,300,Daily,Variable,UPI,Average daily food expense
+2026-01-07,Transportation,180,Daily,Variable,Cash,Average daily transportation expense
+2026-01-12,Shopping,2000,Weekly,Variable,Debit Card,Weekly shopping budget
+2026-01-18,Electricity,2500,Monthly,Fixed,UPI,Electricity Bill
+2026-01-25,Ott Subscriptions,699,Monthly,Fixed,Credit Card,Netflix and prime video
+2026-01-10,Gas Cylinder,800,Monthly,Fixed,UPI,Monthly Gas cylinder renewal
+2026-01-13,Maintenance,1500,Monthly,Fixed,Cash,Society Maintenance
+2026-01-16,DTH,699,Monthly,Fixed,Credit Card,DTH or cable TV recharge
+2026-01-05,Prepaid Mobile,500,Monthly,Variable,UPI,Mobile recharges and Top-ups
+2026-01-01,Postpaid Mobile,600,Monthly,Fixed,Credit Card,Postpaid Bill
+2026-01-02,Broadband,1499,Monthly,Fixed,Credit Card,Home/Office router
+2026-01-26,FASTag,300,Monthly,Variable,UPI,FASTag recharge

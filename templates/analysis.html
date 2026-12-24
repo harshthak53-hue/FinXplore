@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinXplore | {{ page.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="fx-home fx-analysis"
+      data-kind="{{ kind }}"
+      data-horizontal="{{ 'true' if page.horizontal else 'false' }}"
+      data-centre="{{ page.centre }}"
+      data-empty="{{ page.empty }}">
+  <main class="fx-page">
+
+    <header class="fx-header">
+      <section class="fx-card fx-titlebar">
+        <h1 class="fx-title">{{ page.title }}</h1>
+      </section>
+      <a class="fx-logo" href="{{ url_for('homepage') }}" aria-label="Back to homepage">
+        <img src="{{ url_for('static', filename='images/logo_finxplore.png') }}" alt="FinXplore logo">
+      </a>
+    </header>
+
+    <div class="fx-card">
+      <p id="status" class="fx-status" role="status">Loading your data...</p>
+
+      <div id="content" class="fx-stack" hidden>
+        <div id="kpis" class="fx-kpis"></div>
+
+        <div class="fx-charts fx-charts-two">
+          <section class="fx-panel">
+            <h2>{{ page.bar_title }}</h2>
+            <p>{{ page.bar_note }}</p>
+            <div class="fx-chart"><canvas id="bar-chart" role="img" aria-label="{{ page.bar_title }}"></canvas></div>
+          </section>
+
+          <section class="fx-panel">
+            <h2>{{ page.pie_title }}</h2>
+            <div class="fx-chart"><canvas id="share-chart" role="img" aria-label="{{ page.pie_title }}"></canvas></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+</html>

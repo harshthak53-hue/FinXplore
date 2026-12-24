@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinXplore | Ai Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="fx-home fx-analysis fx-chat">
+  <main class="fx-page">
+
+    <header class="fx-header">
+      <section class="fx-card fx-titlebar">
+        <h1 class="fx-title">Ai Chat</h1>
+      </section>
+      <a class="fx-logo" href="{{ url_for('homepage') }}" aria-label="Back to homepage">
+        <img src="{{ url_for('static', filename='images/logo_finxplore.png') }}" alt="FinXplore logo">
+      </a>
+    </header>
+
+    <div class="fx-card">
+      <div id="layout" class="fx-chat-layout">
+
+        <aside class="fx-chat-side" aria-label="Your chats">
+          <button type="button" id="new-chat" class="fx-new-chat">+ New chat</button>
+          <div id="history" class="fx-history"></div>
+          <p class="fx-chat-note">Chats on this page are not saved yet.</p>
+        </aside>
+
+        <section class="fx-chat-main" aria-label="Conversation">
+          <div class="fx-chat-top">
+            <h2 id="chat-title">New chat</h2>
+            <button type="button" id="side-toggle" class="fx-act fx-chat-toggle">Chats</button>
+          </div>
+
+          <div id="messages" class="fx-messages" aria-live="polite"></div>
+
+          <div class="fx-composer">
+            <div id="suggest" class="fx-suggest">
+              <button type="button">Summarise my month</button>
+              <button type="button">Where can I cut expenses?</button>
+              <button type="button">Explain my wealth score</button>
+            </div>
+            <form id="chat-form" class="fx-input-row">
+              <label for="chat-input" class="visually-hidden" hidden>Message</label>
+              <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Ask anything about your money..."></textarea>
+              <button type="submit" id="send" class="fx-send" aria-label="Send message" disabled>
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+            <p class="fx-disclaimer">FinXplore AI can make mistakes. Check important numbers on your Analysis pages.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+  <script>window.FX_BOT = "{{ url_for('static', filename='images/ai_chat-icon.png') }}";</script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

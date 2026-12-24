@@ -1,0 +1,7 @@
+DAte ,Source,amount,Description
+2026-01-01,Salary,75000,Monthly salary
+"10/01/2026",Freelance,5000,Graphic design work
+2026-01-15,Bonus,3000,Performance bonus
+"Jan 20, 2026",Freelance,2500,Video editing work
+2026-01-28,Other income,1500,Miscellaneous income
+not a date,Bonus,,Performance bonus

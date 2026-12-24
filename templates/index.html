@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinXplore | Get Started</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="fx-home fx-start">
+  <main class="fx-auth">
+    <div class="fx-logo">
+      <img src="{{ url_for('static', filename='images/logo_finxplore.png') }}" alt="FinXplore logo">
+    </div>
+
+    <section class="fx-card fx-hero" aria-labelledby="start-title">
+      <h1 id="start-title">Explore your world of finance</h1>
+      <p class="fx-hero-text">Upload your money data and see your financial health clearly.</p>
+
+      
+
+      <div class="fx-actions">
+        <a class="fx-btn fx-btn-link" href="{{ url_for('signup') }}">Get Started</a>
+        <a class="fx-btn fx-btn-link fx-btn-outline" href="{{ url_for('login') }}">Login</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

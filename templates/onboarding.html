@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinXplore | Set up your data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="fx-onboard">
+  <main class="fx-auth">
+    <div class="fx-logo">
+      <img src="{{ url_for('static', filename='images/logo_finxplore.png') }}" alt="FinXplore logo">
+    </div>
+
+    <section class="fx-card" id="onboarding" data-start="{{ start }}" data-total="{{ total }}"
+             aria-labelledby="ob-title">
+      <h1 id="ob-title">Let’s set up FinXplore</h1>
+
+      <p class="fx-progress-label" id="progress-label"></p>
+      <div class="fx-progress" id="progress" role="progressbar"
+           aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="0" aria-label="Setup progress">
+        <div class="fx-progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- Step 1: name -->
+      <section class="fx-step" data-kind="name" data-title="Your name">
+        <h2>What should we call you?</h2>
+        <p class="fx-hint">This name appears on your welcome card.</p>
+        <label for="name-input" class="fx-label">Your name</label>
+        <input class="fx-input" type="text" id="name-input" maxlength="40"
+               autocomplete="given-name" required>
+      </section>
+
+      <!-- Steps 2-5: one CSV each -->
+      {% for kind, spec in specs.items() %}
+      <section class="fx-step" data-kind="{{ kind }}" data-title="{{ spec.label }}"
+               data-skippable="{{ 'true' if spec.skippable else 'false' }}">
+        <h2>{{ spec.title }}</h2>
+        <p class="fx-hint">
+          Required columns: <strong>{{ spec.required | join(", ") }}</strong>.
+          {% if spec.optional %}Optional: {{ spec.optional | join(", ") }}.{% endif %}
+          <a href="{{ url_for('onboarding_sample', kind=kind) }}">Download a sample CSV</a>
+        </p>
+        <label class="fx-btn fx-btn-outline fx-btn-inline fx-file">
+          Choose CSV file
+          <input class="fx-sr" type="file" accept=".csv,text/csv">
+        </label>
+        <span class="fx-file-name">No file chosen</span>
+      </section>
+      {% endfor %}
+
+      <ul class="fx-log" id="log" aria-live="polite"></ul>
+
+      <div class="fx-actions">
+        <button class="fx-btn fx-btn-outline fx-btn-inline" type="button" id="skip-btn" hidden>Skip</button>
+        <button class="fx-btn fx-btn-inline fx-next" type="button" id="next-btn" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/onboarding.js') }}"></script>
+</body>
+</html>
