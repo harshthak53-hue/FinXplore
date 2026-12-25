@@ -1,10 +1,12 @@
 # FinXplore
 
-> **Upload your money data. See your financial health clearly.**
+> **Unleash Your Financial Journey!**
 
-FinXplore is a full-stack personal finance analytics web app, and the **successor (v2) of Project 1, the [Personal Finance Analytics System](YOUR-PROJECT-1-REPO-URL)**. Project 1 was a Python analytics engine that ran on static CSV files and notebooks. FinXplore turns that engine into a multi-user web application with sign-in, a cloud database and interactive dashboards.
+FinXplore is a full-stack personal finance analytics web app, and the **successor (v2) of Project 1, the [Personal Finance Analytics System](https://github.com/harshthak53-hue/Personal_Finance_Analytics_System)**. Project 1 was a Python analytics engine that ran on static CSV files and notebooks. FinXplore turns that engine into a multi-user web application with sign-in, a cloud database and interactive dashboards.
 
-**Live demo:** [YOUR-RENDER-APP-URL](YOUR-RENDER-APP-URL) (on Render's free plan, the first load after a quiet period can take about a minute)
+**Live demo:** [finxplore.onrender.com](https://finxplore.onrender.com)
+
+> **Note:** The app runs on Render's free plan, so the first load after a quiet period can take 1-2 minutes. Please wait for the server to respond.
 
 ---
 
@@ -16,15 +18,14 @@ FinXplore is a full-stack personal finance analytics web app, and the **successo
 | 2 | [Key Features](#key-features) | What the app does |
 | 3 | [Tech Stack](#tech-stack) | Tools and why they are used |
 | 4 | [Skills Demonstrated](#skills-demonstrated) | What this project shows about my work |
-| 5 | [From v1 to v2](#from-v1-to-v2) | How the project has grown |
+| 5 | [Upgrade From v1 to v2](#upgrade-from-v1-to-v2) | How the project has grown |
 | 6 | [System Architecture](#system-architecture) | How the pieces connect |
-| 7 | [Security and Data Handling](#security-and-data-handling) | How user data is protected |
-| 8 | [Financial Logic](#financial-logic) | Formulas and the Wealth Score |
-| 9 | [Project Structure](#project-structure) | Where everything lives |
-| 10 | [Run Locally](#run-locally) | Setup steps |
-| 11 | [Deploy on Render](#deploy-on-render) | Hosting steps |
-| 12 | [Roadmap and Limitations](#roadmap-and-limitations) | What is next |
-| 13 | [Connect With Me](#connect-with-me) | Profile links |
+| 7 | [Database Schema](#database-schema) | Tables and access rules |
+| 8 | [Security and Data Handling](#security-and-data-handling) | How user data is protected |
+| 9 | [Financial Logic](#financial-logic) | Formulas and the Wealth Score |
+| 10 | [Project Structure](#project-structure) | Where everything lives |
+| 11 | [Roadmap and Limitations](#roadmap-and-limitations) | What is next |
+| 12 | [Connect With Me](#connect-with-me) | Profile links |
 
 ---
 
@@ -69,14 +70,14 @@ FinXplore lets a user upload that data as CSV files. It validates and cleans eac
 
 - **Data analysis:** turning financial questions into measurable KPIs (savings rate, EMI burden, debt-to-asset ratio, net worth, concentration).
 - **Data engineering:** a validation and cleaning pipeline for messy user uploads.
-- **Backend development:** REST-style endpoints, session handling and route protection.
+- **Backend understanding:** REST-style endpoints, page routing and authenticated sessions.
 - **Database integration:** user-scoped queries, paginated reads and all-or-nothing table replacement.
 - **Software design:** reuse of the v1 calculation modules instead of rewriting the logic in the web layer.
 - **Product thinking:** onboarding, clear error messages and explainable results.
 
 ---
 
-## From v1 to v2
+## Upgrade From v1 to v2
 
 | Area | v1: Personal Finance Analytics System | v2: FinXplore |
 |------|--------------------------------------|---------------|
@@ -91,25 +92,20 @@ FinXplore lets a user upload that data as CSV files. It validates and cleans eac
 
 ## System Architecture
 
-```text
-   Browser (HTML / CSS / JavaScript / Chart.js)
-        |                              |
-        | sign up / log in             | pages, CSV uploads, JSON
-        v                              v
-   Supabase Auth  -- token -->   Flask app (main.py)
-                                       |
-                      +----------------+----------------+
-                      v                                 v
-              src/ingest.py                  src/analysis_report.py
-              validate and clean             build cards and charts
-                      |                                 |
-              src/data_cleaning.py           src/analytics.py
-                      |                      src/financial_metrics.py
-                      v                                 ^
-                 Supabase database  --------------------+
-```
+![FinXplore system architecture](docs/architecture.png)
 
 **Design principle:** `Upload -> Validate -> Clean -> Store -> Calculate -> Visualise`
+
+---
+
+## Database Schema
+
+![FinXplore Supabase database schema](docs/database_schema.png)
+
+- **`profiles`** holds the user's name, last login and onboarding progress.
+- **`income`, `expenses`, `assets`, `liabilities`** hold the uploaded data, linked to each user by `user_id`.
+- **Row Level Security** policies limit signed-in users to their own rows. The server's secret key bypasses these policies, so the Flask app also filters every data query by user ID.
+- **`replace_user_rows`** is a database function that replaces a user's rows in one all-or-nothing step.
 
 ---
 
@@ -139,7 +135,7 @@ FinXplore lets a user upload that data as CSV files. It validates and cleans eac
 | Component | Maximum | Points by status |
 |-----------|--------:|------------------|
 | Savings health | 40 | Excellent 40, Good 30, Needs Improvement 20, Poor 10 |
-| Debt position | 40 | No Debt 40, Low 30, Moderate 20, High 10, Very High 5 |
+| Debt position | 40 | No Debt 40, Low Debt 30, Moderate 20, High Debt 10, Very High Debt 5 |
 | Net worth | 20 | Positive 20, Neutral 10, Negative 5 |
 
 | Score | 80-100 | 60-79 | 40-59 | 20-39 | 0-19 |
@@ -157,6 +153,7 @@ FinXplore/
 ├── main.py                  # Flask app: routes, auth, APIs
 ├── requirements.txt
 ├── README.md
+├── docs/                    # README diagrams
 ├── src/
 │   ├── ingest.py            # CSV validation and cleaning flow
 │   ├── data_cleaning.py     # Cleaning pipeline (from v1)
@@ -173,51 +170,6 @@ FinXplore/
 
 ---
 
-## Run Locally
-
-**You need:** Python 3.13 and a Supabase project.
-
-```bash
-git clone YOUR-REPO-URL
-cd YOUR-REPO-FOLDER
-python -m venv venv
-venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
-pip install -r requirements.txt
-python main.py
-```
-
-Before running, create a `.env` file in the project root:
-
-```env
-SUPABASE_URL=your-project-url
-SUPABASE_KEY=your-publishable-key
-SUPABASE_SECRET_KEY=your-secret-key
-FLASK_SECRET_KEY=a-long-random-string
-```
-
-Open `http://127.0.0.1:5000`. Sample files to upload are in `data/`.
-
-**Database setup:** the app expects the tables `profiles`, `income`, `expenses`, `assets` and `liabilities`, and a database function `replace_user_rows`. Their SQL is not yet included in this repository.
-
----
-
-## Deploy on Render
-
-1. Push the project to GitHub.
-2. In Render, create a **New Web Service** and connect the repository.
-3. Use these settings:
-
-| Setting | Value |
-|---------|-------|
-| Runtime | Python 3 |
-| Build command | `pip install -r requirements.txt` |
-| Start command | `gunicorn main:app` |
-
-4. Add the environment variables `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SECRET_KEY`, `FLASK_SECRET_KEY` and `PYTHON_VERSION=3.13.5`.
-5. In Supabase, open **Authentication > URL Configuration**. Set the Site URL to your Render address and add `https://YOUR-APP.onrender.com/login` to the redirect URLs.
-
----
-
 ## Roadmap and Limitations
 
 | Upgrade | Status |
@@ -229,20 +181,24 @@ Open `http://127.0.0.1:5000`. Sample files to upload are in `data/`.
 
 **Current limitations**
 
-- Monthly expense values are estimates based on fixed frequency multipliers.
-- Uploading a CSV replaces that table; it does not add to it.
-- Files must follow the expected column names.
-- AI Chat does not answer questions yet.
+- **Recurring assets:** growth over time, such as regular SIP contributions, is not calculated automatically. Asset values change only when you edit or re-upload them.
+- **Asset tracking:** live market data, such as current gold prices and the effect of inflation, is not yet included.
+- **Loan tracking:** the remaining loan balance does not reduce automatically as EMIs are paid. It must be updated manually.
+- **Data collection:** transactions are not categorised automatically. For example, a monthly EMI is not yet recognised as a debt payment and must be entered in the loans file.
+- **Expense estimates:** monthly expense values are estimates based on fixed frequency multipliers.
+- **Data uploads:** uploading a CSV replaces the existing table instead of adding to it, and files must follow the expected column names.
+- **AI Chat:** the interface is ready, but the assistant does not answer questions yet.
+
+These are the focus of upcoming updates.
 
 ---
 
 ## Connect With Me
 
-**Harshad Thakur** | Data Science / Analytics
+**Harshad Thakur** | Data Science & Machine Learning
 
 | Platform | Link |
 |----------|------|
-| LinkedIn | [YOUR-LINKEDIN-URL](YOUR-LINKEDIN-URL) |
-| GitHub | [YOUR-GITHUB-URL](YOUR-GITHUB-URL) |
-| Portfolio | [YOUR-PORTFOLIO-URL](YOUR-PORTFOLIO-URL) |
-| Email | YOUR-EMAIL |
+| LinkedIn | [harshad-thakur](https://www.linkedin.com/in/harshad-thakur-94a124341) |
+| GitHub | [harshthak53-hue](https://github.com/harshthak53-hue) |
+| Email | [harshadthakur.work@gmail.com](mailto:harshadthakur.work@gmail.com) |
